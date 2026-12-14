@@ -1,0 +1,25 @@
+# Surface Book 1 detach-button daemon (see sb1-detach-daemon.py).
+#
+# Install:
+#   sudo install -m 0755 sb1-detach-daemon.py /usr/local/libexec/
+#   sudo install -m 0644 sb1-detach.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now sb1-detach.service
+#
+# Logs: journalctl -u sb1-detach -f
+
+[Unit]
+Description=Surface Book 1 detach-button daemon (SAM latch)
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/libexec/sb1-detach-daemon.py
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sb1-detach
+
+[Install]
+WantedBy=multi-user.target
